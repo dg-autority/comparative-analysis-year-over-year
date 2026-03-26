@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autority — Comparative Report 2024 vs 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --green-primary: #00C853;
+    --green-dark: #00A040;
+    --green-deeper: #007A30;
+    --green-light: #B9F6CA;
+    --green-glow: rgba(0,200,83,0.15);
+    --dark-bg: #0A0D0A;
+    --dark-card: #111611;
+    --dark-border: #1A2B1A;
+    --text-primary: #F0FFF0;
+    --text-secondary: #7A9A7A;
+    --text-muted: #3D5A3D;
+    --accent-gold: #FFD600;
+    --accent-red: #FF3D57;
+    --accent-blue: #00B8D9;
+    --accent-purple: #7C4DFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,83,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,83,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .logo-block { display: flex; align-items: center; gap: 16px; }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: var(--green-primary);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #000;
+    box-shadow: 0 0 24px rgba(0,200,83,0.4);
+  }
+  .logo-text { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo-text span { color: var(--green-primary); }
+  .header-meta { text-align: right; }
+  .header-meta .report-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    color: var(--green-primary); text-transform: uppercase;
+  }
+  .header-meta .report-title {
+    font-size: 20px; font-weight: 700; color: var(--text-primary);
+    margin-top: 4px;
+  }
+  .header-meta .report-date {
+    font-size: 12px; color: var(--text-secondary); margin-top: 2px;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 80px; }
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--green-primary); text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 20px; height: 2px; background: var(--green-primary);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+    color: var(--text-primary); margin-bottom: 32px;
+    line-height: 1.1;
+  }
+  .section-title span { color: var(--green-primary); }
+
+  /* EXEC SUMMARY */
+  .exec-summary {
+    background: linear-gradient(135deg, #0D1F0D 0%, #0A150A 100%);
+    border: 1px solid rgba(0,200,83,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exec-summary::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-primary), var(--accent-blue), var(--green-primary));
+  }
+  .exec-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--green-primary); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .exec-headline {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .exec-subheadline {
+    font-size: 14px; color: var(--text-secondary); margin-bottom: 28px;
+  }
+  .exec-bullets {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-top: 24px;
+  }
+  .exec-bullet {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(0,200,83,0.05);
+    border: 1px solid rgba(0,200,83,0.1);
+    border-radius: 12px; padding: 16px 20px;
+    transition: all 0.2s;
+  }
+  .exec-bullet:hover {
+    background: rgba(0,200,83,0.1);
+    border-color: rgba(0,200,83,0.25);
+    transform: translateY(-1px);
+  }
+  .bullet-num {
+    font-size: 10px; font-weight: 800; color: var(--green-primary);
+    background: rgba(0,200,83,0.15); border-radius: 6px;
+    padding: 4px 8px; flex-shrink: 0; letter-spacing: 1px;
+    margin-top: 1px;
+  }
+  .bullet-text { font-size: 13.5px; color: var(--text-primary); line-height: 1.5; font-weight: 400; }
+  .bullet-text strong { color: var(--green-primary); font-weight: 700; }
+  .bullet-text .red { color: var(--accent-red); font-weight: 700; }
+  .bullet-text .gold { color: var(--accent-gold); font-weight: 700; }
+  .bullet-text .blue { color: var(--accent-blue); font-weight: 700; }
+
+  /* YoY BANNER */
+  .yoy-banner {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--dark-border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .yoy-cell {
+    background: var(--dark-card);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .yoy-cell:first-child { border-radius: 14px 0 0 14px; }
+  .yoy-cell:last-child { border-radius: 0 14px 14px 0; }
+  .yoy-metric { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+  .yoy-row { display: flex; align-items: flex-end; justify-content: center; gap: 16px; }
+  .yoy-year { text-align: center; }
+  .yoy-year-label { font-size: 9px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+  .yoy-year-val { font-size: 20px; font-weight: 800; color: var(--text-secondary); }
+  .yoy-arrow {
+    font-size: 18px; color: var(--text-muted);
+    padding-bottom: 4px;
+  }
+  .yoy-year.highlight .yoy-year-val { color: var(--text-primary); font-size: 26px; }
+  .yoy-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 20px;
+    margin-top: 12px;
+  }
+  .badge-up { background: rgba(0,200,83,0.15); color: var(--green-primary); }
+  .badge-down { background: rgba(255,61,87,0.15); color: var(--accent-red); }
+  .badge-neutral { background: rgba(0,184,217,0.15); color: var(--accent-blue); }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 24px;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .kpi-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green-primary), transparent);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: rgba(0,200,83,0.3); }
+  .kpi-card:hover::after { opacity: 1; }
+  .kpi-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .kpi-value {
+    font-size: 30px; font-weight: 800; letter-spacing: -1px;
+    color: var(--text-primary); line-height: 1;
+  }
+  .kpi-value.green { color: var(--green-primary); }
+  .kpi-value.gold { color: var(--accent-gold); }
+  .kpi-value.red { color: var(--accent-red); }
+  .kpi-sub {
+    font-size: 11px; color: var(--text-secondary); margin-top: 8px;
+  }
+  .kpi-prev {
+    font-size: 11px; color: var(--text-muted); margin-top: 4px;
+  }
+  .kpi-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* CHART CARDS */
+  .chart-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 20px; padding: 32px;
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-size: 16px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .chart-sub {
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 24px;
+  }
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap-tall { position: relative; height: 320px; }
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .chart-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* VERTICAL COMPARE */
+  .vertical-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-bottom: 24px;
+  }
+  .vc-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 20px; padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .vc-card.vehicles { border-top: 3px solid var(--green-primary); }
+  .vc-card.home { border-top: 3px solid var(--accent-blue); }
+  .vc-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .vc-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .vehicles .dot { background: var(--green-primary); }
+  .home .dot { background: var(--accent-blue); }
+  .vc-compare-row {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .vc-compare-row:last-child { border-bottom: none; }
+  .vc-year-block { }
+  .vc-year-lbl { font-size: 9px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .vc-year-val { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+  .vc-metric-name {
+    font-size: 9px; font-weight: 600; letter-spacing: 1px;
+    color: var(--text-muted); text-transform: uppercase; text-align: center;
+    padding: 0 8px;
+  }
+  .vc-year-block.right { text-align: right; }
+  .vc-year-block.right .vc-year-val { color: var(--text-primary); }
+  .vc-delta {
+    display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+    font-size: 11px; font-weight: 600; margin-top: 2px;
+  }
+  .delta-up { color: var(--green-primary); }
+  .delta-down { color: var(--accent-red); }
+  .delta-neutral { color: var(--accent-blue); }
+
+  /* FREQUENCY CARDS */
+  .freq-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-bottom: 24px;
+  }
+  .freq-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 14px; padding: 20px 14px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .freq-card:hover { transform: translateY(-2px); border-color: rgba(0,200,83,0.3); }
+  .freq-title { font-size: 13px; font-weight: 700; color: var(--green-primary); margin-bottom: 14px; }
+  .freq-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .freq-year { }
+  .freq-year-lbl { font-size: 8px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .freq-year-val { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .freq-year-pct { font-size: 10px; color: var(--text-secondary); }
+  .freq-bar {
+    height: 3px; background: rgba(255,255,255,0.06);
+    border-radius: 2px; margin-top: 10px; overflow: hidden;
+    position: relative;
+  }
+  .freq-bar-fill24 {
+    position: absolute; top: 0; left: 0;
+    height: 100%; background: var(--text-muted);
+    border-radius: 2px;
+  }
+  .freq-bar-fill25 {
+    position: absolute; top: 0; left: 0;
+    height: 100%; background: var(--green-primary);
+    border-radius: 2px; opacity: 0.7;
+  }
+
+  /* CROSS-SELL */
+  .cs-big-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px;
+  }
+  .cs-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 28px; text-align: center;
+  }
+  .cs-card.highlight { border-color: rgba(0,200,83,0.35); background: rgba(0,200,83,0.04); }
+  .cs-num { font-size: 44px; font-weight: 900; letter-spacing: -2px; }
+  .cs-num.green { color: var(--green-primary); }
+  .cs-num.gold { color: var(--accent-gold); }
+  .cs-num.blue { color: var(--accent-blue); }
+  .cs-label { font-size: 11px; color: var(--text-secondary); font-weight: 500; margin-top: 8px; }
+  .cs-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+
+  /* RETENTION */
+  .retention-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;
+  }
+  .ret-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 24px;
+    position: relative; overflow: hidden;
+  }
+  .ret-pct {
+    font-size: 52px; font-weight: 900; letter-spacing: -3px; line-height: 1;
+  }
+  .ret-label { font-size: 12px; color: var(--text-secondary); margin-top: 8px; font-weight: 500; }
+  .ret-count { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .ret-bar {
+    height: 4px; background: rgba(255,255,255,0.06);
+    border-radius: 2px; margin-top: 16px; overflow: hidden;
+  }
+  .ret-bar-fill { height: 100%; border-radius: 2px; }
+
+  /* INSIGHTS */
+  .insight-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .insight-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 24px;
+    position: relative;
+  }
+  .insight-card.critical {
+    border-color: rgba(0,200,83,0.25);
+    background: rgba(0,200,83,0.03);
+  }
+  .insight-card.warning {
+    border-color: rgba(255,214,0,0.2);
+    background: rgba(255,214,0,0.02);
+  }
+  .insight-card.risk {
+    border-color: rgba(255,61,87,0.2);
+    background: rgba(255,61,87,0.02);
+  }
+  .insight-card.opportunity {
+    border-color: rgba(0,184,217,0.2);
+    background: rgba(0,184,217,0.02);
+  }
+  .insight-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 12px;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tag-critical { background: rgba(0,200,83,0.15); color: var(--green-primary); }
+  .tag-warning { background: rgba(255,214,0,0.15); color: var(--accent-gold); }
+  .tag-risk { background: rgba(255,61,87,0.15); color: var(--accent-red); }
+  .tag-opportunity { background: rgba(0,184,217,0.15); color: var(--accent-blue); }
+  .insight-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .insight-body { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .insight-body strong { color: var(--text-primary); }
+  .insight-body .num { color: var(--green-primary); font-weight: 700; }
+  .insight-body .red { color: var(--accent-red); font-weight: 700; }
+  .insight-body .gold { color: var(--accent-gold); font-weight: 700; }
+  .insight-body .blue { color: var(--accent-blue); font-weight: 700; }
+
+  /* RECOMMENDATIONS */
+  .rec-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .rec-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 24px;
+    position: relative;
+  }
+  .rec-priority {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 9px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 10px;
+    border-radius: 20px; margin-bottom: 12px;
+  }
+  .p1 { background: rgba(0,200,83,0.2); color: var(--green-primary); }
+  .p2 { background: rgba(255,214,0,0.15); color: var(--accent-gold); }
+  .p3 { background: rgba(0,184,217,0.15); color: var(--accent-blue); }
+  .rec-num {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 40px; font-weight: 900; color: rgba(255,255,255,0.03);
+    letter-spacing: -2px; line-height: 1;
+  }
+  .rec-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .rec-body { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .rec-body strong { color: var(--text-primary); }
+  .rec-body .num { color: var(--green-primary); font-weight: 700; }
+  .rec-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+  }
+  .rec-tag {
+    font-size: 9px; font-weight: 600; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.05); color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* SERVICE TYPE TABLE */
+  .svc-table { width: 100%; border-collapse: collapse; }
+  .svc-table th {
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+    padding: 0 16px 12px; text-align: left;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .svc-table th:not(:first-child) { text-align: right; }
+  .svc-table td {
+    padding: 14px 16px;
+    font-size: 13px; color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .svc-table td:not(:first-child) { text-align: right; }
+  .svc-table tr:last-child td { border-bottom: none; }
+  .svc-table .svc-name { font-weight: 600; color: var(--text-primary); }
+  .svc-table .svc-rev { font-weight: 700; color: var(--text-primary); }
+  .svc-table .growth-up { color: var(--green-primary); font-weight: 600; }
+  .svc-table .growth-down { color: var(--accent-red); font-weight: 600; }
+  .svc-badge {
+    display: inline-flex; align-items: center;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .badge-vehicles { background: rgba(0,200,83,0.1); color: var(--green-primary); }
+  .badge-home { background: rgba(0,184,217,0.1); color: var(--accent-blue); }
+  .badge-new { background: rgba(124,77,255,0.1); color: var(--accent-purple); }
+
+  /* ANOMALY */
+  .anomaly-box {
+    background: rgba(255,214,0,0.04);
+    border: 1px solid rgba(255,214,0,0.2);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 16px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .anomaly-box .anomaly-label {
+    font-size: 9px; font-weight: 800; letter-spacing: 2px;
+    color: var(--accent-gold); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .anomaly-box strong { color: var(--text-primary); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--dark-border);
+    font-size: 12px; color: var(--text-muted);
+  }
+  .footer span { color: var(--green-primary); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--dark-border);
+    margin: 32px 0;
+  }
+
+  /* HIGHLIGHT ROW */
+  .highlight-row {
+    display: grid; grid-template-columns: auto 1fr; gap: 16px;
+    align-items: center;
+    background: rgba(0,200,83,0.04);
+    border: 1px solid rgba(0,200,83,0.12);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .highlight-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(0,200,83,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .highlight-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .highlight-text strong { color: var(--text-primary); }
+  .highlight-text .num { color: var(--green-primary); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-block">
+      <div class="logo-icon">A</div>
+      <div>
+        <div class="logo-text">Autority<span>.</span></div>
+        <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px;">Vive al día</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="report-label">Executive Report</div>
+      <div class="report-title">Comparative Analysis 2024 → 2025</div>
+      <div class="report-date">Year-over-Year · Full Dataset</div>
+    </div>
+  </div>
+
+  <!-- EXEC SUMMARY -->
+  <div class="exec-summary">
+    <div class="exec-eyebrow">01 — Executive Summary</div>
+    <div class="exec-headline">Autority creció <span style="color:var(--green-primary)">+56.6%</span> en revenue en 2025 — pero la historia real está debajo del número.</div>
+    <div class="exec-subheadline">$5.53M → $8.67M · 125K → 230K transacciones · 41K → 60K usuarios únicos</div>
+    <div class="exec-bullets">
+      <div class="exec-bullet">
+        <span class="bullet-num">01</span>
+        <span class="bullet-text"><strong>Crecimiento liderado por nuevos usuarios.</strong> El <span class="blue">61.8%</span> del base 2025 son usuarios nuevos (37,300). Autority está en modo adquisición, no consolidación — señal de expansión saludable pero con retención pendiente de resolver.</span>
+      </div>
+      <div class="exec-bullet">
+        <span class="bullet-num">02</span>
+        <span class="bullet-text"><strong>HOME explota: +530% en revenue.</strong> El vertical de servicios del hogar pasó de <span class="gold">$281K → $1.77M</span> y multiplicó su share de 5% a 20% del total. Es el motor de diversificación más relevante del año.</span>
+      </div>
+      <div class="exec-bullet">
+        <span class="bullet-num">03</span>
+        <span class="bullet-text"><strong>Cross-sell es la métrica más valiosa del reporte.</strong> Usuarios con ambas verticales pasaron de 2.9% → 8.8% del base, y generan <span class="num">3.5× más revenue</span> que usuarios de una sola vertical. El ticket promedio cross-sell es $411 vs $118 single-vertical.</span>
+      </div>
+      <div class="exec-bullet">
+        <span class="bullet-num">04</span>
+        <span class="bullet-text"><strong>Los usuarios transaccionan más.</strong> Avg txns/usuario subió de 3.02 → 3.82 (+26.5%). Los power users (11+ txns) crecieron de 4.3% → 7.3% del base. El producto está capturando más share of wallet.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: KPIs COMPARATIVOS -->
+  <div class="section">
+    <div class="section-label">02 — KPIs Comparativos</div>
+    <div class="section-title">Year-over-<span>Year</span></div>
+
+    <!-- YoY Banner -->
+    <div class="yoy-banner">
+      <div class="yoy-cell">
+        <div class="yoy-metric">Revenue Total</div>
+        <div class="yoy-row">
+          <div class="yoy-year"><div class="yoy-year-label">2024</div><div class="yoy-year-val">$5.53M</div></div>
+          <div class="yoy-arrow">→</div>
+          <div class="yoy-year highlight"><div class="yoy-year-label">2025</div><div class="yoy-year-val">$8.67M</div></div>
+        </div>
+        <div><span class="yoy-badge badge-up">▲ +56.6%</span></div>
+      </div>
+      <div class="yoy-cell">
+        <div class="yoy-metric">Transacciones</div>
+        <div class="yoy-row">
+          <div class="yoy-year"><div class="yoy-year-label">2024</div><div class="yoy-year-val">125,618</div></div>
+          <div class="yoy-arrow">→</div>
+          <div class="yoy-year highlight"><div class="yoy-year-label">2025</div><div class="yoy-year-val">230,522</div></div>
+        </div>
+        <div><span class="yoy-badge badge-up">▲ +83.5%</span></div>
+      </div>
+      <div class="yoy-cell">
+        <div class="yoy-metric">Usuarios Únicos</div>
+        <div class="yoy-row">
+          <div class="yoy-year"><div class="yoy-year-label">2024</div><div class="yoy-year-val">41,551</div></div>
+          <div class="yoy-arrow">→</div>
+          <div class="yoy-year highlight"><div class="yoy-year-label">2025</div><div class="yoy-year-val">60,346</div></div>
+        </div>
+        <div><span class="yoy-badge badge-up">▲ +45.2%</span></div>
+      </div>
+      <div class="yoy-cell">
+        <div class="yoy-metric">Ticket Promedio</div>
+        <div class="yoy-row">
+          <div class="yoy-year"><div class="yoy-year-label">2024</div><div class="yoy-year-val">$44.05</div></div>
+          <div class="yoy-arrow">→</div>
+          <div class="yoy-year highlight"><div class="yoy-year-label">2025</div><div class="yoy-year-val">$37.60</div></div>
+        </div>
+        <div><span class="yoy-badge badge-down">▼ -14.6%</span></div>
+      </div>
+    </div>
+
+    <!-- Monthly Revenue Chart -->
+    <div class="chart-card">
+      <div class="chart-title">Revenue Mensual Comparativo</div>
+      <div class="chart-sub">2024 vs 2025 · Total combinado de ambas verticales</div>
+      <div class="chart-wrap-tall">
+        <canvas id="monthlyRevChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Q comparison -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Q1 Growth</div>
+        <div class="kpi-value green">+68.1%</div>
+        <div class="kpi-sub">$1.08M → $1.82M</div>
+        <div class="kpi-prev" style="margin-top:6px;font-size:10px;color:var(--text-muted)">Arranque fuerte: HOME ya visible desde Jan 2025</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Q2 Growth</div>
+        <div class="kpi-value green">+72.1%</div>
+        <div class="kpi-sub">$1.28M → $2.20M</div>
+        <div class="kpi-prev" style="margin-top:6px;font-size:10px;color:var(--text-muted)">Pico de aceleración — mayor salto YoY del año</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Q3 Growth</div>
+        <div class="kpi-value green">+50.9%</div>
+        <div class="kpi-sub">$1.56M → $2.36M</div>
+        <div class="kpi-prev" style="margin-top:6px;font-size:10px;color:var(--text-muted)">Desaceleración notable respecto a H1</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Q4 Growth</div>
+        <div class="kpi-value gold">+42.4%</div>
+        <div class="kpi-sub">$1.61M → $2.30M</div>
+        <div class="kpi-prev" style="margin-top:6px;font-size:10px;color:var(--text-muted)">Crecimiento sigue desacelerando en H2</div>
+      </div>
+    </div>
+
+
+  <!-- SECTION 3: VERTICALES -->
+  <div class="section">
+    <div class="section-label">03 — Análisis por Vertical</div>
+    <div class="section-title">VEHICLES <span>vs</span> HOME</div>
+
+    <div class="vertical-compare">
+      <!-- VEHICLES -->
+      <div class="vc-card vehicles">
+        <div class="vc-tag"><span class="dot"></span>VEHICLES</div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">$5,252,023</div>
+          </div>
+          <div class="vc-metric-name">Revenue</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">$6,895,562</div>
+            <div class="vc-delta delta-up">▲ +31.3%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">120,352</div>
+          </div>
+          <div class="vc-metric-name">Transacciones</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">195,391</div>
+            <div class="vc-delta delta-up">▲ +62.3%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">40,878</div>
+          </div>
+          <div class="vc-metric-name">Usuarios</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">57,441</div>
+            <div class="vc-delta delta-up">▲ +40.5%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">$43.64</div>
+          </div>
+          <div class="vc-metric-name">Ticket Prom.</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">$35.29</div>
+            <div class="vc-delta delta-down">▼ -19.1%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">94.9%</div>
+          </div>
+          <div class="vc-metric-name">Share Revenue</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">79.5%</div>
+            <div class="vc-delta delta-down">▼ -15.4 pp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME -->
+      <div class="vc-card home">
+        <div class="vc-tag"><span class="dot"></span>HOME</div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">$281,289</div>
+          </div>
+          <div class="vc-metric-name">Revenue</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">$1,773,150</div>
+            <div class="vc-delta delta-up" style="color:var(--accent-blue)">▲ +530.4%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">5,266</div>
+          </div>
+          <div class="vc-metric-name">Transacciones</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">35,131</div>
+            <div class="vc-delta" style="color:var(--accent-blue)">▲ +567.4%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">1,873</div>
+          </div>
+          <div class="vc-metric-name">Usuarios</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">8,197</div>
+            <div class="vc-delta" style="color:var(--accent-blue)">▲ +337.6%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">$53.42</div>
+          </div>
+          <div class="vc-metric-name">Ticket Prom.</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">$50.47</div>
+            <div class="vc-delta delta-down">▼ -5.5%</div>
+          </div>
+        </div>
+        <div class="vc-compare-row">
+          <div class="vc-year-block">
+            <div class="vc-year-lbl">2024</div>
+            <div class="vc-year-val">5.1%</div>
+          </div>
+          <div class="vc-metric-name">Share Revenue</div>
+          <div class="vc-year-block right">
+            <div class="vc-year-lbl">2025</div>
+            <div class="vc-year-val">20.5%</div>
+            <div class="vc-delta" style="color:var(--accent-blue)">▲ +15.4 pp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME monthly growth chart -->
+    <div class="chart-card">
+      <div class="chart-title">Crecimiento Mensual de HOME</div>
+      <div class="chart-sub">Revenue y usuarios únicos — 2024 vs 2025 · Lanzamiento progresivo visible desde May 2024</div>
+      <div class="chart-wrap">
+        <canvas id="homeGrowthChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Service type table -->
+    <div class="chart-card">
+      <div class="chart-title">Breakdown por Tipo de Servicio</div>
+      <div class="chart-sub">Comparativa 2024 vs 2025 · Revenue, transacciones y variación</div>
+      <table class="svc-table">
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Vertical</th>
+            <th>Revenue 2024</th>
+            <th>Revenue 2025</th>
+            <th>Δ Revenue</th>
+            <th>Txns 2024</th>
+            <th>Txns 2025</th>
+            <th>Ticket Prom. 2025</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="svc-name">REGISTRATION</td>
+            <td><span class="svc-badge badge-vehicles">Vehicles</span></td>
+            <td>$3,662,956</td>
+            <td class="svc-rev">$4,895,260</td>
+            <td class="growth-up">+33.6%</td>
+            <td>19,989</td>
+            <td>30,429</td>
+            <td>$160.87</td>
+          </tr>
+          <tr>
+            <td class="svc-name">AUTORITY_HOME</td>
+            <td><span class="svc-badge badge-home">Home</span></td>
+            <td>$281,289</td>
+            <td class="svc-rev">$1,773,150</td>
+            <td class="growth-up">+530.4%</td>
+            <td>5,266</td>
+            <td>35,131</td>
+            <td>$50.47</td>
+          </tr>
+          <tr>
+            <td class="svc-name">TOLL_ADD_FUNDS</td>
+            <td><span class="svc-badge badge-vehicles">Vehicles</span></td>
+            <td>$564,237</td>
+            <td class="svc-rev">$997,812</td>
+            <td class="growth-up">+76.8%</td>
+            <td>49,741</td>
+            <td>89,156</td>
+            <td>$11.19</td>
+          </tr>
+          <tr>
+            <td class="svc-name">REGISTRATION & FINES</td>
+            <td><span class="svc-badge badge-vehicles">Vehicles</span></td>
+            <td>$793,787</td>
+            <td class="svc-rev">$661,567</td>
+            <td class="growth-down">-16.7%</td>
+            <td>1,796</td>
+            <td>1,794</td>
+            <td>$368.77</td>
+          </tr>
+          <tr>
+            <td class="svc-name">TOLL_POST_PAY</td>
+            <td><span class="svc-badge badge-vehicles">Vehicles</span></td>
+            <td>$230,680</td>
+            <td class="svc-rev">$336,761</td>
+            <td class="growth-up">+45.9%</td>
+            <td>48,812</td>
+            <td>73,793</td>
+            <td>$4.56</td>
+          </tr>
+          <tr>
+            <td class="svc-name">GENERAL</td>
+            <td><span class="svc-badge badge-new">Nuevo</span></td>
+            <td>—</td>
+            <td class="svc-rev">$4,162</td>
+            <td class="growth-up">Nuevo</td>
+            <td>—</td>
+            <td>219</td>
+            <td>$19.01</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="chart-grid-2">
+      <div class="chart-card" style="margin-bottom:0">
+        <div class="chart-title">Revenue Share por Vertical</div>
+        <div class="chart-sub">2024 vs 2025 — evolución de la diversificación</div>
+        <div class="chart-wrap">
+          <canvas id="shareChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0">
+        <div class="chart-title">Transacciones por Tipo de Servicio</div>
+        <div class="chart-sub">Distribución 2024 vs 2025</div>
+        <div class="chart-wrap">
+          <canvas id="txnTypeChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: COMPORTAMIENTO DE USUARIOS -->
+  <div class="section">
+    <div class="section-label">04 — Comportamiento de Usuarios</div>
+    <div class="section-title">Frecuencia y <span>Engagement</span></div>
+
+    <div class="freq-grid">
+      <div class="freq-card">
+        <div class="freq-title">1 txn</div>
+        <div class="freq-compare">
+          <div class="freq-year"><div class="freq-year-lbl">2024</div><div class="freq-year-val">19,670</div><div class="freq-year-pct">47.3%</div></div>
+          <div class="freq-year"><div class="freq-year-lbl">2025</div><div class="freq-year-val">25,456</div><div class="freq-year-pct">42.2%</div></div>
+        </div>
+        <div class="freq-bar"><div class="freq-bar-fill24" style="width:47.3%"></div><div class="freq-bar-fill25" style="width:42.2%"></div></div>
+        <div style="font-size:10px;color:var(--green-primary);margin-top:8px;font-weight:600;">-5.1 pp ✓</div>
+      </div>
+      <div class="freq-card">
+        <div class="freq-title">2 txns</div>
+        <div class="freq-compare">
+          <div class="freq-year"><div class="freq-year-lbl">2024</div><div class="freq-year-val">8,120</div><div class="freq-year-pct">19.5%</div></div>
+          <div class="freq-year"><div class="freq-year-lbl">2025</div><div class="freq-year-val">11,340</div><div class="freq-year-pct">18.8%</div></div>
+        </div>
+        <div class="freq-bar"><div class="freq-bar-fill24" style="width:19.5%"></div><div class="freq-bar-fill25" style="width:18.8%"></div></div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:8px;font-weight:600;">-0.7 pp →</div>
+      </div>
+      <div class="freq-card">
+        <div class="freq-title">3–5 txns</div>
+        <div class="freq-compare">
+          <div class="freq-year"><div class="freq-year-lbl">2024</div><div class="freq-year-val">8,459</div><div class="freq-year-pct">20.4%</div></div>
+          <div class="freq-year"><div class="freq-year-lbl">2025</div><div class="freq-year-val">12,943</div><div class="freq-year-pct">21.4%</div></div>
+        </div>
+        <div class="freq-bar"><div class="freq-bar-fill24" style="width:20.4%"></div><div class="freq-bar-fill25" style="width:21.4%"></div></div>
+        <div style="font-size:10px;color:var(--green-primary);margin-top:8px;font-weight:600;">+1.0 pp ↑</div>
+      </div>
+      <div class="freq-card">
+        <div class="freq-title">6–10 txns</div>
+        <div class="freq-compare">
+          <div class="freq-year"><div class="freq-year-lbl">2024</div><div class="freq-year-val">3,502</div><div class="freq-year-pct">8.4%</div></div>
+          <div class="freq-year"><div class="freq-year-lbl">2025</div><div class="freq-year-val">6,204</div><div class="freq-year-pct">10.3%</div></div>
+        </div>
+        <div class="freq-bar"><div class="freq-bar-fill24" style="width:8.4%"></div><div class="freq-bar-fill25" style="width:10.3%"></div></div>
+        <div style="font-size:10px;color:var(--green-primary);margin-top:8px;font-weight:600;">+1.9 pp ↑</div>
+      </div>
+      <div class="freq-card" style="border-color:rgba(0,200,83,0.25);background:rgba(0,200,83,0.03)">
+        <div class="freq-title" style="color:var(--accent-gold)">11+ txns</div>
+        <div class="freq-compare">
+          <div class="freq-year"><div class="freq-year-lbl">2024</div><div class="freq-year-val">1,800</div><div class="freq-year-pct">4.3%</div></div>
+          <div class="freq-year"><div class="freq-year-lbl">2025</div><div class="freq-year-val" style="color:var(--accent-gold)">4,403</div><div class="freq-year-pct" style="color:var(--accent-gold)">7.3%</div></div>
+        </div>
+        <div class="freq-bar"><div class="freq-bar-fill24" style="width:4.3%"></div><div class="freq-bar-fill25" style="width:7.3%;background:var(--accent-gold)"></div></div>
+        <div style="font-size:10px;color:var(--accent-gold);margin-top:8px;font-weight:700;">+3.0 pp 🔥 Power Users</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Txns / Usuario</div>
+        <div class="kpi-value green">3.82</div>
+        <div class="kpi-sub">vs 3.02 en 2024</div>
+        <div class="kpi-badge badge-up">▲ +26.5%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mediana Txns</div>
+        <div class="kpi-value">2.0</div>
+        <div class="kpi-sub">Sin cambio (2024: 2.0)</div>
+        <div class="kpi-badge badge-neutral">Estable</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Power Users (11+ txns)</div>
+        <div class="kpi-value gold">4,403</div>
+        <div class="kpi-sub">7.3% del base de usuarios</div>
+        <div class="kpi-badge badge-up">▲ +144.6%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Usuarios 1-sola-txn</div>
+        <div class="kpi-value">42.2%</div>
+        <div class="kpi-sub">vs 47.3% en 2024</div>
+        <div class="kpi-badge badge-up">-5.1 pp mejor</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Distribución de Frecuencia de Uso</div>
+      <div class="chart-sub">2024 vs 2025 — % de usuarios por segmento de frecuencia</div>
+      <div class="chart-wrap">
+        <canvas id="freqChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CROSS-SELL -->
+  <div class="section">
+    <div class="section-label">05 — Cross-Sell</div>
+    <div class="section-title">La mayor <span>oportunidad</span> del negocio</div>
+
+    <div class="cs-big-row">
+      <div class="cs-card">
+        <div class="cs-num" style="color:var(--text-muted)">2.89%</div>
+        <div class="cs-label">Cross-sell en 2024</div>
+        <div class="cs-sub">1,200 usuarios con ambas verticales</div>
+      </div>
+      <div class="cs-card highlight">
+        <div class="cs-num green">8.77%</div>
+        <div class="cs-label">Cross-sell en 2025</div>
+        <div class="cs-sub">5,292 usuarios con ambas verticales · ▲ +341% en usuarios</div>
+      </div>
+      <div class="cs-card highlight">
+        <div class="cs-num gold">3.5×</div>
+        <div class="cs-label">Más revenue por usuario cross-sell</div>
+        <div class="cs-sub">$411.52 vs $117.90 avg single-vertical</div>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card" style="margin-bottom:0">
+        <div class="chart-title">Cross-sell: Aporte al Revenue Total 2025</div>
+        <div class="chart-sub">5,292 usuarios (8.8%) generan 25.1% del revenue</div>
+        <div class="chart-wrap">
+          <canvas id="csRevenueChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0">
+        <div class="chart-title">Revenue por Usuario: Cross-sell vs Single Vertical</div>
+        <div class="chart-sub">Diferencia de valor por cliente — 2025</div>
+        <div class="chart-wrap">
+          <canvas id="csValueChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="highlight-row">
+        <div class="highlight-icon">📊</div>
+        <div class="highlight-text"><strong>El cross-sell triplicó su penetración en un año</strong> — de 1,200 a 5,292 usuarios. Aún así, <span class="num">91.2% del base</span> usa solo una vertical. Hay ~55,000 usuarios con potencial de cross-sell sin activar.</div>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-icon">💡</div>
+        <div class="highlight-text"><strong>Un usuario cross-sell genera 3.5× más revenue</strong> que uno single-vertical. Convertir el 5% del base actual (sin cross-sell) en cross-sell usuarios podría representar <span class="num">~$130K+ de revenue adicional</span> anual sin adquirir un solo usuario nuevo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: RETENCIÓN -->
+  <div class="section">
+    <div class="section-label">06 — Retención</div>
+    <div class="section-title">La grieta <span>estructural</span></div>
+
+    <div class="retention-row">
+      <div class="ret-card">
+        <div class="ret-pct" style="color:var(--green-primary)">55.5%</div>
+        <div class="ret-label">Retención 2024 → 2025</div>
+        <div class="ret-count">23,047 de 41,552 usuarios regresaron</div>
+        <div class="ret-bar"><div class="ret-bar-fill" style="width:55.5%;background:var(--green-primary)"></div></div>
+      </div>
+      <div class="ret-card">
+        <div class="ret-pct" style="color:var(--accent-red)">44.5%</div>
+        <div class="ret-label">Churn 2024 → 2025</div>
+        <div class="ret-count">18,505 usuarios de 2024 no volvieron en 2025</div>
+        <div class="ret-bar"><div class="ret-bar-fill" style="width:44.5%;background:var(--accent-red)"></div></div>
+      </div>
+      <div class="ret-card">
+        <div class="ret-pct" style="color:var(--accent-blue)">61.8%</div>
+        <div class="ret-label">Usuarios nuevos en 2025</div>
+        <div class="ret-count">37,300 usuarios que transaccionaron por primera vez</div>
+        <div class="ret-bar"><div class="ret-bar-fill" style="width:61.8%;background:var(--accent-blue)"></div></div>
+      </div>
+    </div>
+
+
+    <div class="chart-card">
+      <div class="chart-title">Composición de la Base de Usuarios 2025</div>
+      <div class="chart-sub">Retenidos de 2024 vs nuevos en 2025</div>
+      <div class="chart-wrap">
+        <canvas id="retentionChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: SEGMENTACIÓN -->
+  <div class="section">
+    <div class="section-label">07 — Segmentación</div>
+    <div class="section-title">Concentración y <span>alto valor</span></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Top 10% Revenue (2024)</div>
+        <div class="kpi-value gold">58.0%</div>
+        <div class="kpi-sub">del revenue generado por el 10% superior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top 10% Revenue (2025)</div>
+        <div class="kpi-value gold">57.6%</div>
+        <div class="kpi-sub">Concentración prácticamente idéntica</div>
+        <div class="kpi-badge badge-neutral">Estable</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High-Value Users 2024 (top 5%)</div>
+        <div class="kpi-value">2,078</div>
+        <div class="kpi-sub">Threshold: $550+ · 41.8% del revenue</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High-Value Users 2025 (top 5%)</div>
+        <div class="kpi-value green">3,018</div>
+        <div class="kpi-sub">Threshold: $577+ · 42.3% del revenue</div>
+        <div class="kpi-badge badge-up">▲ +45.2% más HVU</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Concentración de Revenue</div>
+      <div class="chart-sub">¿Qué % de usuarios genera qué % del revenue? — 2024 vs 2025</div>
+      <div class="chart-wrap">
+        <canvas id="concentrationChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>Autority · Internal Executive Report · <span>2024 vs 2025 Comparative Analysis</span></div>
+    <div style="margin-top:6px">Confidencial</div>
+  </div>	
+
+</div>
+
+<script>
+// =========================================================
+//  CHART.JS DEFAULTS
+// =========================================================
+Chart.defaults.color = '#7A9A7A';
+Chart.defaults.font.family = 'Poppins';
+Chart.defaults.font.size = 11;
+const gridColor = 'rgba(255,255,255,0.04)';
+
+// =========================================================
+//  1. MONTHLY REVENUE COMPARISON
+// =========================================================
+const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const rev24m = [206907,448111,424958,379225,438763,458455,563975,494005,506504,497187,522469,592754];
+const rev25m = [485078,648849,681220,720706,675976,800185,798502,798678,763538,731668,748624,815689];
+
+new Chart(document.getElementById('monthlyRevChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: '2024',
+        data: rev24m,
+        backgroundColor: 'rgba(61,90,61,0.6)',
+        borderColor: 'rgba(61,90,61,0)',
+        borderRadius: 4,
+      },
+      {
+        label: '2025',
+        data: rev25m,
+        backgroundColor: 'rgba(0,200,83,0.75)',
+        borderColor: 'rgba(0,200,83,0)',
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { padding: 20, usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx => ' $' + Math.round(ctx.raw).toLocaleString() } } },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { color: '#7A9A7A' } },
+      y: { grid: { color: gridColor }, ticks: { color: '#7A9A7A', callback: v => '$' + (v/1000).toFixed(0) + 'K' } }
+    }
+  }
+});
+
+// =========================================================
+//  2. HOME GROWTH CHART
+// =========================================================
+const homeRev24 = [0,0,0,0,12212,16173,28978,31290,40862,45082,45450,61242];
+const homeRev25 = [120601,101014,138704,139546,137558,155336,148213,147448,171619,160150,173949,179013];
+
+new Chart(document.getElementById('homeGrowthChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'HOME 2024',
+        data: homeRev24,
+        borderColor: 'rgba(0,184,217,0.3)',
+        backgroundColor: 'rgba(0,184,217,0.05)',
+        fill: true, tension: 0.4, borderWidth: 2,
+        pointBackgroundColor: 'rgba(0,184,217,0.3)',
+        pointRadius: 4,
+      },
+      {
+        label: 'HOME 2025',
+        data: homeRev25,
+        borderColor: '#00B8D9',
+        backgroundColor: 'rgba(0,184,217,0.1)',
+        fill: true, tension: 0.4, borderWidth: 2.5,
+        pointBackgroundColor: '#00B8D9',
+        pointRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true } }, tooltip: { callbacks: { label: ctx => ' $' + Math.round(ctx.raw).toLocaleString() } } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K' } }
+    }
+  }
+});
+
+// =========================================================
+//  3. REVENUE SHARE CHART
+// =========================================================
+new Chart(document.getElementById('shareChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['VEHICLES 2024', 'HOME 2024', 'VEHICLES 2025', 'HOME 2025'],
+    datasets: [
+      {
+        label: '2024',
+        data: [94.9, 5.1],
+        backgroundColor: ['rgba(0,200,83,0.7)', 'rgba(0,184,217,0.5)'],
+        borderColor: '#111611', borderWidth: 3,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.raw + '%' } }
+    }
+  }
+});
+
+// =========================================================
+//  4. TXN TYPE COMPARISON
+// =========================================================
+new Chart(document.getElementById('txnTypeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['TOLL_ADD\nFUNDS', 'TOLL_POST\nPAY', 'REGISTRATION', 'HOME', 'REG &\nFINES'],
+    datasets: [
+      { label: '2024', data: [49741, 48812, 19989, 5266, 1796], backgroundColor: 'rgba(61,90,61,0.7)', borderRadius: 4 },
+      { label: '2025', data: [89156, 73793, 30429, 35131, 1794], backgroundColor: 'rgba(0,200,83,0.75)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true } } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, ticks: { callback: v => (v/1000).toFixed(0) + 'K' } }
+    }
+  }
+});
+
+// =========================================================
+//  5. FREQUENCY CHART
+// =========================================================
+new Chart(document.getElementById('freqChart'), {
+  type: 'bar',
+  data: {
+    labels: ['1 txn', '2 txns', '3–5 txns', '6–10 txns', '11+ txns'],
+    datasets: [
+      { label: '2024 (%)', data: [47.3, 19.5, 20.4, 8.4, 4.3], backgroundColor: 'rgba(61,90,61,0.7)', borderRadius: 4 },
+      { label: '2025 (%)', data: [42.2, 18.8, 21.4, 10.3, 7.3], backgroundColor: 'rgba(0,200,83,0.75)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true } }, tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + '%' } } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// =========================================================
+//  6. CROSS-SELL REVENUE CHART
+// =========================================================
+new Chart(document.getElementById('csRevenueChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Cross-sell (8.8% usuarios)', 'Single-vertical (91.2% usuarios)'],
+    datasets: [{
+      data: [25.1, 74.9],
+      backgroundColor: ['rgba(0,200,83,0.8)', 'rgba(30,50,30,0.8)'],
+      borderColor: '#111611', borderWidth: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + '% del revenue total' } }
+    }
+  }
+});
+
+// =========================================================
+//  7. CROSS-SELL VALUE BAR
+// =========================================================
+new Chart(document.getElementById('csValueChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Single-Vertical', 'Cross-Sell (ambas verticales)'],
+    datasets: [{
+      label: 'Revenue promedio por usuario ($)',
+      data: [117.90, 411.52],
+      backgroundColor: ['rgba(61,90,61,0.7)', 'rgba(0,200,83,0.85)'],
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' $' + ctx.raw } } },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { callback: v => '$' + v } },
+      y: { grid: { color: 'transparent' } }
+    }
+  }
+});
+
+// =========================================================
+//  8. RETENTION PIE
+// =========================================================
+new Chart(document.getElementById('retentionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Retenidos de 2024 (38.2%)', 'Nuevos en 2025 (61.8%)'],
+    datasets: [{
+      data: [23047, 37300],
+      backgroundColor: ['rgba(0,200,83,0.75)', 'rgba(0,184,217,0.65)'],
+      borderColor: '#111611', borderWidth: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 14, usePointStyle: true } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.raw.toLocaleString() + ' usuarios' } }
+    }
+  }
+});
+
+// =========================================================
+//  9. CONCENTRATION CHART
+// =========================================================
+new Chart(document.getElementById('concentrationChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Top 5%', 'Top 10%', 'Top 20%'],
+    datasets: [
+      { label: '2024', data: [41.8, 58.0, 76.5], backgroundColor: 'rgba(61,90,61,0.7)', borderRadius: 4 },
+      { label: '2025', data: [42.3, 57.6, 75.3], backgroundColor: 'rgba(0,200,83,0.75)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true } }, tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + '% del revenue' } } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { color: gridColor }, min: 0, max: 100, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
